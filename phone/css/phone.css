@@ -1,0 +1,428 @@
+/*
+ * aime: a página do celular. Não usa o theme.css do totem, feito para um quiosque de
+ * tamanho fixo; compartilha só as cores (applyTheme) e os ornamentos.
+ */
+
+:root {
+  --font-display: "DejaVu Serif", "Noto Serif", "Droid Serif", Georgia, "Times New Roman", serif;
+  --font-text: "DejaVu Sans", Roboto, "Noto Sans", "Segoe UI", system-ui, sans-serif;
+
+  /* Valores de reserva, usados no instante antes de o theme.js executar. */
+  --paper: rgb(244 231 206);
+  --paper-deep: rgb(233 214 179);
+  --ink: rgb(38 24 18);
+  --ink-soft: rgb(86 60 44);
+  --red: rgb(166 30 34);
+  --gold: rgb(226 168 46);
+
+  /* "only" impede o modo escuro forçado do Android (Chrome e Samsung Internet),
+     que invertia as cores do cartaz e apagava o contraste do QR Code. */
+  color-scheme: only light;
+}
+
+:lang(zh) {
+  --font-display: "Noto Serif CJK SC", "Source Han Serif SC", "Noto Sans CJK SC", serif;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+/* A textura do papel, o mesmo feTurbulence usado no totem, atrás de tudo. */
+.paper {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.5;
+  pointer-events: none;
+}
+.paper svg { width: 100%; height: 100%; }
+
+header, main, .timber { position: relative; z-index: 1; }
+
+/* -- o topo do cartaz ---------------------------------------------------- */
+
+.bar {
+  padding: 0 1rem 0.75rem;
+  padding-top: calc(0.5rem + env(safe-area-inset-top, 0px));
+  text-align: center;
+}
+
+.bunting {
+  margin: 0 -1rem 0.6rem;
+  height: 34px;
+}
+.bunting svg { display: block; width: 100%; height: 100%; }
+
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+/* A marca "AI.me", como no totem: sem serifa, com o "AI" em preto e o ".me" em
+   azul-claro, mais leve. */
+.brand__word {
+  font-family: var(--font-text);
+  font-weight: 400;
+  font-size: clamp(2.2rem, 13vw, 3rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--brand-blue);
+}
+
+.brand__lead {
+  font-weight: 700;
+  color: var(--brand-ink);
+}
+
+.brand__pretzel svg,
+.brand__heart svg {
+  display: block;
+  width: clamp(28px, 8vw, 38px);
+  height: auto;
+}
+
+.brand__place {
+  margin: 0.35rem 0 0;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: var(--ink-soft);
+}
+
+/* -- idiomas ----------------------------------------------------------- */
+
+.langs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.9rem;
+}
+
+.langs button {
+  min-width: 46px;
+  min-height: 44px;
+  padding: 0.25rem 0.5rem;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.langs button[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--gold);
+  color: var(--ink);
+}
+
+/* -- diagramação --------------------------------------------------------------- */
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 0.5rem 1rem 2rem;
+}
+
+.screen { text-align: center; }
+
+h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.4rem, 6.5vw, 1.9rem);
+  line-height: 1.15;
+  margin: 0.5rem 0 0.4rem;
+  text-wrap: balance;
+}
+
+.lede {
+  margin: 0 0 1.25rem;
+  color: var(--ink-soft);
+}
+
+/* -- entrada do código ------------------------------------------------------------ */
+
+#gate-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  align-items: center;
+}
+
+#code-input {
+  width: min(100%, 15rem);
+  min-height: 72px;
+  font-size: clamp(2rem, 11vw, 2.6rem);
+  font-family: var(--font-display);
+  font-weight: 700;
+  /* O preenchimento compensa o espaçamento depois da última letra, para os quatro
+     caracteres ficarem no centro. */
+  letter-spacing: 0.35em;
+  padding-left: 0.35em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: rgb(255 255 255 / 0.55);
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+#code-input:focus-visible,
+.btn:focus-visible,
+.langs button:focus-visible,
+.download:focus-visible,
+.share:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 3px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, 15rem);
+  min-height: 56px;
+  padding: 0 1.2rem;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: 4px 4px 0 var(--ink);
+  background: var(--paper-deep);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+  cursor: pointer;
+  transition: transform 60ms, box-shadow 60ms;
+}
+
+.btn--primary {
+  background: var(--red);
+  color: var(--paper);
+}
+
+.btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.error {
+  margin-top: 1rem;
+  color: var(--red);
+  font-weight: 700;
+}
+
+/* -- as fotos ------------------------------------------------------------ */
+
+/* As fotos da visita (até MAX_PHOTOS_PER_SESSION) aparecem inteiras e grandes,
+   uma abaixo da outra, e não como miniaturas em uma grade. */
+.photos {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin: 0.5rem 0 1.5rem;
+}
+
+.photo-card {
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: 5px 5px 0 var(--ink);
+  background: rgb(255 255 255 / 0.4);
+  overflow: hidden;
+}
+
+.photo-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.photo-card .pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 11rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--ink-soft);
+}
+
+.photo-card .pill.processing .spark {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: var(--red);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.25; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-card .pill.processing .spark { animation: none; opacity: 0.7; }
+}
+
+.photo-card .pill.failed { color: var(--red); text-align: center; padding: 0 1.2rem; }
+
+.download {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60px;
+  border-top: 3px solid var(--ink);
+  background: var(--gold);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.2rem;
+  text-decoration: none;
+}
+
+.download:active { filter: brightness(0.94); }
+
+/* Abre o menu de compartilhar do celular; no iPhone, é por ele que a foto vai
+   para o app Fotos. Só aparece quando o navegador sabe compartilhar arquivos. */
+.share {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 60px;
+  border: 0;
+  border-top: 3px solid var(--ink);
+  background: var(--paper-deep);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.share:active { filter: brightness(0.94); }
+
+/* -- a avaliação ------------------------------------------------------------ */
+
+.rating {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 1.5rem;
+  padding: 1rem;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: 5px 5px 0 var(--ink);
+  background: rgb(255 255 255 / 0.4);
+}
+
+.rating[hidden] { display: none; }
+
+.rating h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+}
+
+.rating__stars { display: flex; gap: 0.25rem; }
+
+.rating__stars button {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 2.3rem;
+  line-height: 1;
+  color: var(--paper-deep);
+  -webkit-text-stroke: 1.5px var(--ink);
+  cursor: pointer;
+}
+
+.rating__stars button.on { color: var(--gold); }
+
+.rating__label {
+  align-self: stretch;
+  text-align: left;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+#rating-comment {
+  align-self: stretch;
+  font: inherit;
+  padding: 0.6rem;
+  color: var(--ink);
+  background: rgb(255 255 255 / 0.6);
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  resize: vertical;
+}
+
+.rating__privacy {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+.btn:disabled { opacity: 0.5; cursor: default; }
+
+.rating__stars button:focus-visible,
+#rating-comment:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 2px;
+}
+
+.rating__done {
+  margin: 0 0 1.25rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--red);
+}
+
+.thanks {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--ink-soft);
+}
+
+/* -- a faixa de enxaimel que fecha o cartaz ----------------------------- */
+
+.timber {
+  height: 44px;
+  margin-top: auto;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.timber svg { display: block; width: 100%; height: 44px; }
+
+@media (min-width: 30rem) {
+  .bunting { height: 44px; }
+  main { padding-bottom: 3rem; }
+}

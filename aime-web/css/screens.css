@@ -1,0 +1,726 @@
+/*
+ * aime: a diagramação de cada tela, em flex e grid, para o espaço que sobra numa tela
+ * fora de 5:3 ir para a parte flexível (a prévia da câmera e os espaçamentos).
+ */
+
+/* --------------------------------------------------------------------------
+   Repouso (tela de atração)
+   -------------------------------------------------------------------------- */
+
+.screen--idle {
+  justify-content: center;
+  /* Abaixo da guirlanda, que pende mais no centro, para as bandeirolas não cortarem
+     a linha de abertura. */
+  padding-top: calc(54 * var(--u));
+  padding-bottom: calc(52 * var(--u));
+  overflow: hidden;
+}
+
+/* Um raiado claro atrás dos passos, para que eles se apoiem em algo, em vez
+   de flutuar sobre o papel liso. */
+.idle__burst {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(640 * var(--u));
+  height: calc(640 * var(--u));
+  margin: calc(-320 * var(--u)) 0 0 calc(-320 * var(--u));
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 7deg,
+    rgb(var(--gold-rgb) / 0.28) 0deg 10deg, transparent 10deg 20deg);
+  pointer-events: none;
+}
+
+.screen--idle .ribbon {
+  height: calc(40 * var(--u));
+  flex: none;
+}
+
+.screen--idle .ribbon__text {
+  font-size: calc(21 * var(--u));
+}
+
+/* Os três passos lado a lado, como uma tira; um de cada vez se destaca, num ciclo
+   de 7,5 s (2,5 s por passo). */
+.steps {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: calc(40 * var(--u));
+  margin-top: calc(14 * var(--u));
+  flex: none;
+}
+
+.step {
+  position: relative;
+  width: calc(196 * var(--u));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.step__plate {
+  display: block;
+  width: calc(132 * var(--u));
+  height: calc(99 * var(--u));
+  padding: calc(3 * var(--u));
+  background: var(--white);
+  border: calc(2.5 * var(--u)) solid var(--ink);
+  border-radius: calc(12 * var(--u));
+  box-shadow: calc(3 * var(--u)) calc(3 * var(--u)) 0 var(--ink);
+}
+
+.step__plate svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.step__number {
+  position: absolute;
+  top: calc(-9 * var(--u));
+  left: calc(20 * var(--u));
+  width: calc(30 * var(--u));
+  height: calc(30 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gold);
+  border: calc(2.5 * var(--u)) solid var(--ink);
+  border-radius: 50%;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: calc(17 * var(--u));
+  line-height: 1;
+  color: var(--ink);
+}
+
+.step__text {
+  margin-top: calc(7 * var(--u));
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: calc(17 * var(--u));
+  line-height: 1.15;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--ink);
+}
+
+.step__arrow {
+  position: absolute;
+  top: calc(36 * var(--u));
+  right: calc(-41 * var(--u));
+  width: calc(42 * var(--u));
+  height: calc(25 * var(--u));
+}
+
+.step__arrow svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* O destaque: o mesmo ciclo nos três passos, defasado de 2,5 s em 2,5 s. */
+.step__plate,
+.step__number,
+.step-art__hand,
+.step-art__ripple,
+.step-art__count,
+.step-art__sparkle {
+  animation-duration: 7.5s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.step__plate { animation-name: step-plate; }
+.step__number { animation-name: step-number; }
+.step-art__hand { animation-name: step-tap; }
+.step-art__ripple { animation-name: step-ripple; }
+.step-art__count { animation-name: step-pulse; }
+.step-art__sparkle { animation-name: step-twinkle; }
+
+.step-art__count,
+.step-art__sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.step--2 * { animation-delay: 2.5s; }
+.step--3 * { animation-delay: 5s; }
+
+@keyframes step-plate {
+  0%, 36%, 100% {
+    transform: none;
+    box-shadow: calc(3 * var(--u)) calc(3 * var(--u)) 0 var(--ink);
+  }
+  5%, 30% {
+    transform: translateY(calc(-5 * var(--u))) scale(1.07);
+    box-shadow: calc(6 * var(--u)) calc(6 * var(--u)) 0 var(--ink);
+  }
+}
+
+@keyframes step-number {
+  0%, 36%, 100% { background: var(--gold); color: var(--ink); }
+  5%, 30% { background: var(--red); color: var(--paper); }
+}
+
+/* O dedo toca duas vezes, e a cada toque aparecem as ondinhas. */
+@keyframes step-tap {
+  0%, 6%, 12%, 18%, 24%, 100% { transform: none; }
+  9%, 21% { transform: translate(0, 4px); }
+}
+
+@keyframes step-ripple {
+  0%, 8%, 14%, 20%, 26%, 100% { opacity: 0; }
+  10%, 22% { opacity: 1; }
+}
+
+@keyframes step-pulse {
+  0%, 8%, 16%, 24%, 32%, 100% { transform: none; }
+  12%, 28% { transform: scale(1.18); }
+}
+
+@keyframes step-twinkle {
+  0%, 34%, 100% { transform: none; opacity: 1; }
+  10%, 26% { transform: scale(1.3) rotate(15deg); opacity: 1; }
+  18% { transform: scale(0.75); opacity: 0.6; }
+}
+
+.idle__cta {
+  position: relative;
+  margin-top: calc(10 * var(--u));
+  flex: none;
+}
+
+/* O botão respira: a sombra projetada sobe e desce devagar. */
+.idle__cta .key {
+  height: calc(64 * var(--u));
+  animation: breathe 3.14s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%, 100% { box-shadow: calc(4 * var(--u)) calc(4 * var(--u)) 0 var(--ink); }
+  50% { box-shadow: calc(7 * var(--u)) calc(7 * var(--u)) 0 var(--ink); }
+}
+
+/* Um indicador apontado para o botão, balançando fora do ritmo da respiração. */
+.idle__pointer {
+  position: absolute;
+  top: 50%;
+  left: calc(-38 * var(--u));
+  margin-top: calc(-11 * var(--u));
+  border-style: solid;
+  border-width: calc(11 * var(--u)) 0 calc(11 * var(--u)) calc(20 * var(--u));
+  border-color: transparent transparent transparent var(--ink);
+  animation: bob 3.14s ease-in-out infinite;
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(calc(4 * var(--u))); }
+  50% { transform: translateY(calc(-4 * var(--u))); }
+}
+
+.idle__free {
+  position: relative;
+  margin-top: calc(14 * var(--u));
+  font-weight: 700;
+  font-size: calc(16 * var(--u));
+  color: var(--ink-soft);
+}
+
+/* --------------------------------------------------------------------------
+   Escolha do cenário
+   -------------------------------------------------------------------------- */
+
+.screen--scenes .caption {
+  margin-top: calc(2 * var(--u));
+}
+
+.scenes__cards {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(20 * var(--u));
+  min-height: 0;
+  /* Os cartões ficam dentro da moldura do cartaz, e não sobre ela: sem isto, a
+     borda do quarto cartão passava por baixo dos fios e dos cantos da moldura. */
+  padding: 0 calc(26 * var(--u));
+}
+
+/* Os cartões dividem a largura útil, com largura e espaçamento conforme a quantidade,
+   para caberem na moldura. */
+.scenes__cards .card {
+  width: min(
+    calc(300 * var(--u)),
+    calc((700 * var(--u) - (var(--count) - 1) * 20 * var(--u)) / var(--count))
+  );
+}
+
+/* Na tela de escolha, a placa é mais alta que a do cartão padrão, para que a
+   prévia em imagem mostre o prédio quase inteiro; o nome fica com o resto. */
+.scenes__cards .card__plate {
+  height: calc(140 * var(--u));
+}
+
+/* --------------------------------------------------------------------------
+   Captura
+   -------------------------------------------------------------------------- */
+
+.screen--capture {
+  flex-direction: row;
+  align-items: stretch;
+  gap: calc(22 * var(--u));
+  padding: calc(14 * var(--u)) calc(18 * var(--u)) calc(16 * var(--u)) calc(16 * var(--u));
+}
+
+.capture__stage {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  /* O visor se dimensiona por esta caixa (cqw/cqh). */
+  container-type: size;
+}
+
+.capture__side {
+  flex: none;
+  width: calc(258 * var(--u));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.capture__hint {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: calc(21 * var(--u));
+  letter-spacing: calc(1 * var(--u));
+  line-height: 1.3;
+  margin-top: calc(10 * var(--u));
+}
+
+.capture__counter {
+  margin-top: auto;
+  font-weight: 700;
+  font-size: calc(17 * var(--u));
+  color: var(--ink-soft);
+  white-space: pre;
+}
+
+.capture__word {
+  margin: auto 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: calc(30 * var(--u));
+  letter-spacing: calc(2 * var(--u));
+  /* Vermelho, e não dourado: dourado sobre o papel tem contraste de 1,9:1, abaixo
+     do mínimo de 4,5:1. */
+  color: var(--red);
+  text-shadow: calc(3 * var(--u)) calc(3 * var(--u)) 0 var(--ink);
+}
+
+.capture__actions {
+  display: flex;
+  flex-direction: column;
+  gap: calc(20 * var(--u));
+  width: 100%;
+  margin-top: calc(14 * var(--u));
+}
+
+.capture__actions .key {
+  width: 100%;
+}
+
+.capture__actions .key--lg {
+  height: calc(86 * var(--u));
+  font-size: calc(26 * var(--u));
+}
+
+/* Durante a contagem, o contador abre espaço para a palavra. */
+.capture__word:not([hidden]) ~ .capture__actions {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   Revisão
+   -------------------------------------------------------------------------- */
+
+.screen--review .caption {
+  font-size: calc(16 * var(--u));
+}
+
+.review__body {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(22 * var(--u));
+  min-height: 0;
+}
+
+.review__work {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(6 * var(--u));
+}
+
+.review__art {
+  width: calc(200 * var(--u));
+  height: calc(156 * var(--u));
+}
+
+.review__art svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.review__body .pills {
+  align-self: center;
+  min-height: calc(160 * var(--u));
+  justify-content: flex-start;
+}
+
+.review__limit {
+  font-weight: 700;
+  font-size: calc(15 * var(--u));
+  color: var(--red-dark);
+  margin-bottom: calc(8 * var(--u));
+}
+
+.review__actions {
+  gap: calc(80 * var(--u));
+}
+
+/* Na confirmação da foto entra o Início, à esquerda; os três cabem na largura
+   da moldura com as duas teclas grandes um pouco mais estreitas. */
+.review__actions--confirm {
+  gap: calc(24 * var(--u));
+}
+
+.review__actions--confirm .key--lg {
+  width: calc(250 * var(--u));
+}
+
+/* --------------------------------------------------------------------------
+   Aviso de privacidade (sobre a escolha do cenário)
+   -------------------------------------------------------------------------- */
+
+.notice {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  padding: calc(18 * var(--u)) calc(20 * var(--u));
+  background: rgb(var(--paper-rgb) / 0.88);
+}
+
+.notice__panel {
+  width: calc(640 * var(--u));
+  padding: calc(10 * var(--u)) calc(30 * var(--u)) calc(8 * var(--u));
+  background: var(--paper);
+  border: calc(3 * var(--u)) solid var(--ink);
+  border-radius: calc(10 * var(--u));
+  box-shadow: calc(5 * var(--u)) calc(5 * var(--u)) 0 var(--ink);
+}
+
+/* A segunda camada tem mais texto: o painel alarga para ela caber sem encolher. */
+.notice__panel--details {
+  width: calc(720 * var(--u));
+}
+
+/* As duas camadas do aviso ocupam o mesmo painel, uma de cada vez. */
+.notice__layer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(6 * var(--u));
+}
+
+.notice__layer[hidden] {
+  display: none;
+}
+
+.notice .title {
+  font-size: calc(24 * var(--u));
+}
+
+/* A primeira camada: um selo desenhado e uma frase por ponto. */
+.notice__points {
+  display: flex;
+  flex-direction: column;
+  gap: calc(6 * var(--u));
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: calc(15 * var(--u));
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.notice__points li {
+  display: flex;
+  align-items: center;
+  gap: calc(14 * var(--u));
+}
+
+.notice__icon {
+  flex: none;
+  width: calc(36 * var(--u));
+  height: calc(36 * var(--u));
+}
+
+.notice__icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* "Saiba mais": um texto sublinhado, discreto, mas com área de toque de botão. */
+.notice__more {
+  min-height: calc(28 * var(--u));
+  padding: 0 calc(12 * var(--u));
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: calc(13.5 * var(--u));
+  color: var(--ink-soft);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.notice__lead {
+  font-size: calc(15 * var(--u));
+}
+
+.notice__list {
+  display: flex;
+  flex-direction: column;
+  gap: calc(4 * var(--u));
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: calc(13.5 * var(--u));
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.notice__list strong {
+  font-weight: 700;
+}
+
+.notice__confirm {
+  margin-top: calc(2 * var(--u));
+  padding-top: calc(8 * var(--u));
+  border-top: calc(1.5 * var(--u)) dashed rgb(var(--ink-rgb) / 0.35);
+  width: 100%;
+  font-weight: 700;
+  font-size: calc(14 * var(--u));
+  line-height: 1.3;
+  color: var(--ink);
+  text-align: center;
+}
+
+.notice__keys {
+  display: flex;
+  gap: calc(24 * var(--u));
+  margin-top: calc(2 * var(--u));
+}
+
+/* --------------------------------------------------------------------------
+   Tela final
+   -------------------------------------------------------------------------- */
+
+.screen--finish .title {
+  font-size: calc(27 * var(--u));
+}
+
+.finish__body {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(46 * var(--u));
+  min-height: 0;
+}
+
+/* O QR Code e, embaixo dele, o relógio que mostra quando a tela volta ao início. */
+.finish__qr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(14 * var(--u));
+}
+
+.finish__timer {
+  display: flex;
+  align-items: center;
+  gap: calc(8 * var(--u));
+  font-size: calc(15 * var(--u));
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.finish__clock {
+  display: block;
+  width: calc(24 * var(--u));
+  height: calc(24 * var(--u));
+}
+
+.finish__clock svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.finish__clock-track,
+.finish__clock-arc {
+  fill: none;
+  stroke-width: 7;
+}
+
+.finish__clock-track {
+  stroke: rgb(var(--ink-rgb) / 0.15);
+}
+
+.finish__clock-arc {
+  stroke: var(--gold-deep);
+}
+
+/* Nos últimos segundos, o relógio fica vermelho. */
+.finish__timer.is-hurry {
+  color: var(--red);
+  font-weight: 700;
+}
+
+.finish__timer.is-hurry .finish__clock-arc {
+  stroke: var(--red);
+}
+
+/* Se, com as fontes do aparelho, a coluna não couber na altura, finish.js a
+   encolhe a partir do centro (fitSide). */
+.finish__side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(6 * var(--u));
+  width: calc(386 * var(--u));
+  flex-shrink: 0;
+  transform-origin: center;
+}
+
+.finish__side .caption {
+  font-size: calc(16 * var(--u));
+}
+
+.finish__side .code-label {
+  margin-top: calc(12 * var(--u));
+}
+
+.finish__side .caption--small {
+  font-size: calc(14 * var(--u));
+}
+
+.finish__side .code-plate + .caption--small {
+  margin-top: calc(4 * var(--u));
+}
+
+.finish__side .key {
+  width: 100%;
+  margin-top: calc(14 * var(--u));
+}
+
+.finish__delivered {
+  margin-top: calc(12 * var(--u));
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: calc(19 * var(--u));
+  color: var(--green);
+  text-align: center;
+}
+
+.finish__confirm {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(8 * var(--u));
+  width: 100%;
+  margin-top: calc(12 * var(--u));
+}
+
+/* Com um celular conectado, ou com a pergunta aberta, as duas linhas pequenas
+   saem para dar lugar ao aviso e ao Encerrar; a pergunta toma também o lugar do aviso. */
+.finish__side.is-delivered > .caption--small,
+.finish__side.is-confirming > .caption--small,
+.finish__side.is-confirming .finish__delivered {
+  display: none;
+}
+
+.finish__side .finish__confirm .caption {
+  font-size: calc(15 * var(--u));
+  text-align: center;
+}
+
+.finish__confirm-keys {
+  display: flex;
+  gap: calc(10 * var(--u));
+  width: 100%;
+}
+
+.finish__side .finish__confirm-keys .key {
+  flex: 1;
+  width: auto;
+  margin-top: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Falha
+   -------------------------------------------------------------------------- */
+
+.failure__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(14 * var(--u));
+  text-align: center;
+}
+
+.failure__title {
+  color: var(--red-dark);
+}
+
+.failure__divider {
+  width: calc(328 * var(--u));
+  height: calc(20 * var(--u));
+}
+
+.failure__divider svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.failure__reason {
+  font-size: calc(20 * var(--u));
+  color: var(--ink);
+  max-width: calc(560 * var(--u));
+}
+
+.failure__actions {
+  gap: calc(20 * var(--u));
+}
+
+.failure__actions .key {
+  width: calc(250 * var(--u));
+  height: calc(70 * var(--u));
+  font-size: calc(22 * var(--u));
+}

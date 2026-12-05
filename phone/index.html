@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4e7ce">
+  <meta name="color-scheme" content="only light">
+  <meta name="description" content="AI.me — receba suas fotos estilizadas por IA">
+  <title>AI.me · suas fotos</title>
+  <!-- Caminhos absolutos: a página é servida em /s/{session_id}, e um href relativo
+       partiria do identificador da sessão. -->
+  <link rel="icon" href="/totem/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/s-assets/css/phone.css">
+</head>
+<body>
+  <div class="paper" id="grain" aria-hidden="true"></div>
+
+  <header class="bar">
+    <div class="bunting" id="bunting" aria-hidden="true"></div>
+    <div class="brand">
+      <span class="brand__pretzel" id="pretzel" aria-hidden="true"></span>
+      <span class="brand__word"><b class="brand__lead">AI</b>.me</span>
+      <span class="brand__heart" id="heart" aria-hidden="true"></span>
+    </div>
+    <p class="brand__place">BLUMENAU · SANTA CATARINA</p>
+    <nav class="langs" id="langs" aria-label="Idioma"></nav>
+  </header>
+
+  <main>
+    <section id="gate" class="screen">
+      <h1 data-i18n="phone_title">Suas fotos</h1>
+      <p class="lede" data-i18n="phone_code_hint">Digite aqui o código que aparece no totem</p>
+      <form id="gate-form" novalidate>
+        <input
+          id="code-input"
+          name="code"
+          inputmode="text"
+          autocomplete="one-time-code"
+          autocapitalize="characters"
+          spellcheck="false"
+          maxlength="4"
+          required
+          aria-label="Código de acesso"
+          data-i18n-label="finish_code_label"
+        >
+        <button type="submit" class="btn btn--primary" data-i18n="phone_code_submit">Confirmar</button>
+      </form>
+      <p id="gate-error" class="error" role="alert" hidden></p>
+    </section>
+
+    <section id="gallery" class="screen" hidden>
+      <h1 id="gallery-title" data-i18n="phone_waiting_title">Preparando suas fotos</h1>
+      <div id="photos" class="photos" aria-live="polite"></div>
+
+      <!-- A avaliação aparece quando a foto fica pronta (rating.js). -->
+      <form id="rating" class="rating" novalidate hidden>
+        <h2 data-i18n="rating_title">O que achou do AI.me?</h2>
+        <div id="rating-stars" class="rating__stars" role="radiogroup" aria-label="Nota de 1 a 5 estrelas" data-i18n-label="rating_stars"></div>
+        <label class="rating__label" for="rating-comment" data-i18n="rating_comment">Comentário (opcional)</label>
+        <textarea id="rating-comment" rows="3" maxlength="500"></textarea>
+        <p class="rating__privacy" data-i18n="rating_privacy">A avaliação é anônima: não escreva seu nome, telefone ou e-mail.</p>
+        <button type="submit" class="btn btn--primary" id="rating-send" data-i18n="rating_send" disabled>Enviar avaliação</button>
+        <p id="rating-error" class="error" role="alert" data-i18n="rating_error" hidden>Não foi possível enviar. Tente de novo.</p>
+      </form>
+      <p id="rating-done" class="rating__done" data-i18n="rating_thanks" hidden>Obrigado pela avaliação!</p>
+      <p class="thanks" data-i18n="phone_thanks">Obrigado pela visita!</p>
+    </section>
+
+    <section id="expired" class="screen" hidden>
+      <h1 data-i18n="error_title">Algo deu errado</h1>
+      <p class="lede" id="expired-message" data-i18n="phone_session_expired">Esta sessão expirou.</p>
+    </section>
+  </main>
+
+  <div class="timber" id="timber" aria-hidden="true"></div>
+
+  <script type="module" src="/s-assets/js/main.js"></script>
+</body>
+</html>

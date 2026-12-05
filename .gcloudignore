@@ -1,0 +1,8 @@
+# Tira do envio do `gcloud run deploy --source .` as chaves, o ambiente virtual e o
+# Git. O que entra na imagem ainda passa pelo .dockerignore.
+.gcloudignore
+.git/
+__pycache__/
+prototipo/.venv/
+prototipo/.env
+prototipo/data/

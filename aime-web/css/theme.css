@@ -1,0 +1,328 @@
+/*
+ * aime: o cartaz (unidades, tipografia, fundo e moldura). As cores vêm do
+ * js/views/theme.js, e toda medida é um múltiplo de --u, numa grade de 800 x 480.
+ */
+
+:root {
+  --u: min(calc(100vw / 800), calc(100vh / 480));
+  --u: min(calc(100vw / 800), calc(100dvh / 480));
+
+  /* É uma fonte serifada pesada que faz a tela parecer um cartaz impresso. */
+  --font-display: "DejaVu Serif", "Noto Serif", "Droid Serif", Georgia, "Times New Roman", serif;
+  --font-text: "DejaVu Sans", Roboto, "Noto Sans", "Segoe UI", system-ui, sans-serif;
+
+  /* Valores de reserva, usados no instante antes de o js/views/theme.js executar. */
+  --paper: rgb(244 231 206);
+  --ink: rgb(38 24 18);
+
+  /* "only" impede o modo escuro forçado do Android (Chrome e Samsung Internet),
+     que invertia as cores do cartaz e apagava o contraste do QR Code. */
+  color-scheme: only light;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Chinês: o navegador escolhe sozinho uma fonte CJK para estes caracteres; isto
+   só declara a preferência por uma serifada, combinando com o cartaz. */
+:lang(zh) {
+  --font-display: "Noto Serif CJK SC", "Source Han Serif SC", "Noto Sans CJK SC", serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-text);
+  /* Sem puxar para atualizar, sem efeito elástico e sem zoom por toque duplo. */
+  overscroll-behavior: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Enquanto o totem é apresentado com mouse, o ponteiro fica visível. No painel de
+   toque, descomente a regra abaixo para escondê-lo.
+html:not(.is-dev),
+html:not(.is-dev) * {
+  cursor: none !important;
+}
+*/
+
+h1,
+h2,
+h3,
+p,
+figure,
+ul,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+:focus-visible {
+  outline: calc(3 * var(--u)) solid var(--blue);
+  outline-offset: calc(3 * var(--u));
+}
+
+/* --------------------------------------------------------------------------
+   O totem: a barra de idiomas em cima e o cartaz embaixo
+   -------------------------------------------------------------------------- */
+
+.totem {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template-rows: calc(56 * var(--u)) minmax(0, 1fr);
+  row-gap: calc(8 * var(--u));
+  padding: calc(4 * var(--u)) calc(10 * var(--u)) calc(10 * var(--u));
+  background: var(--paper);
+  /* A vinheta: a tinta escurece na margem de uma folha impressa. */
+  box-shadow: inset 0 0 calc(26 * var(--u)) rgb(var(--paper-shade-rgb, 214 191 152) / 0.6);
+  overflow: hidden;
+}
+
+.totem__grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.totem__grain svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* A marca no canto de cima, à esquerda das bandeiras: pequena, sem moldura e
+   sem serifa, com o "AI" em preto e o ".me" em azul-claro, mais leve. */
+.totem__brand {
+  position: absolute;
+  top: calc(4 * var(--u));
+  left: calc(24 * var(--u));
+  height: calc(56 * var(--u));
+  display: flex;
+  align-items: center;
+  margin: 0;
+  font-family: var(--font-text);
+  font-weight: 400;
+  font-size: calc(25 * var(--u));
+  letter-spacing: calc(-0.2 * var(--u));
+  color: var(--brand-blue);
+  pointer-events: none;
+}
+
+.totem__brand-lead {
+  font-weight: 700;
+  color: var(--brand-ink);
+}
+
+/* --------------------------------------------------------------------------
+   A moldura do cartaz: um fio grosso, um espaço e um fio fino
+   -------------------------------------------------------------------------- */
+
+.poster {
+  position: relative;
+  min-height: 0;
+  border: calc(5 * var(--u)) solid var(--ink);
+  padding: calc(5 * var(--u));
+}
+
+.poster__inner {
+  position: relative;
+  height: 100%;
+  border: calc(2 * var(--u)) solid var(--ink);
+  overflow: hidden;
+}
+
+.poster__stage {
+  position: absolute;
+  inset: 0;
+}
+
+.poster__corner {
+  position: absolute;
+  width: calc(30 * var(--u));
+  height: calc(30 * var(--u));
+  z-index: 1;
+  pointer-events: none;
+}
+
+.poster__corner svg,
+.poster__rosette svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.poster__corner--tl { top: calc(2 * var(--u)); left: calc(2 * var(--u)); }
+.poster__corner--tr { top: calc(2 * var(--u)); right: calc(2 * var(--u)); transform: scaleX(-1); }
+.poster__corner--bl { bottom: calc(2 * var(--u)); left: calc(2 * var(--u)); transform: scaleY(-1); }
+.poster__corner--br { bottom: calc(2 * var(--u)); right: calc(2 * var(--u)); transform: scale(-1, -1); }
+
+/* Flores tipográficas onde a moldura encontra a linha central (telas de trabalho). */
+.poster__rosette {
+  position: absolute;
+  left: 50%;
+  width: calc(20 * var(--u));
+  height: calc(20 * var(--u));
+  margin-left: calc(-10 * var(--u));
+  background: var(--paper);
+  border-radius: 50%;
+  z-index: 1;
+}
+
+.poster__rosette--top { top: calc(-12.5 * var(--u)); }
+.poster__rosette--bottom { bottom: calc(-12.5 * var(--u)); }
+
+/* O fundo de festa da tela de atração: a guirlanda em cima e o enxaimel embaixo. */
+.poster__bunting,
+.poster__timber {
+  position: absolute;
+  display: none;
+  pointer-events: none;
+}
+
+.poster__bunting {
+  top: calc(2 * var(--u));
+  left: calc(6 * var(--u));
+  right: calc(6 * var(--u));
+  height: calc(42 * var(--u));
+}
+
+.poster__timber {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(48 * var(--u));
+}
+
+.poster__bunting svg,
+.poster__timber svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.poster--festival .poster__bunting,
+.poster--festival .poster__timber {
+  display: block;
+}
+
+.poster--festival .poster__rosette {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   Telas e tipografia compartilhada
+   -------------------------------------------------------------------------- */
+
+.screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: calc(6 * var(--u)) calc(20 * var(--u)) calc(14 * var(--u));
+}
+
+.screen__header {
+  text-align: center;
+  flex: none;
+}
+
+.screen__footer {
+  flex: none;
+  display: flex;
+  justify-content: center;
+  gap: calc(40 * var(--u));
+  width: 100%;
+}
+
+.screen__footer--start {
+  justify-content: flex-start;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: calc(32 * var(--u));
+  letter-spacing: calc(2 * var(--u));
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.caption {
+  font-size: calc(17 * var(--u));
+  line-height: 1.3;
+  color: var(--ink-soft);
+  text-align: center;
+  max-width: calc(620 * var(--u));
+}
+
+.caption--small {
+  font-size: calc(15 * var(--u));
+}
+
+/* O clarão branco do disparo, sobre todo o painel. */
+.flash {
+  position: absolute;
+  inset: 0;
+  background: rgb(255 255 255);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.flash.is-firing {
+  animation: shutter-flash 0.45s ease-out;
+}
+
+/* A luz de tela (app.light): o totem clareia aos poucos até quase branco, ainda
+   legível. A transição só vale ao acender; no disparo, as cores voltam de uma vez. */
+.totem.is-lit {
+  filter: contrast(0.5) brightness(1.7);
+  transition: filter 1.2s ease-out;
+}
+
+@keyframes shutter-flash {
+  from { opacity: 0.92; }
+  to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

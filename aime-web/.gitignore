@@ -1,0 +1,5 @@
+# Nada a ignorar além de lixo de editor e de sistema: o projeto não tem build.
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/

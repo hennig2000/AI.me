@@ -1,0 +1,8 @@
+# Só o que o serviço executa entra na imagem.
+**/.git/
+**/__pycache__/
+**/*.pyc
+
+prototipo/.venv/
+prototipo/.env
+prototipo/data/

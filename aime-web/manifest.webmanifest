@@ -1,0 +1,15 @@
+{
+  "name": "AI.me · Blumenau",
+  "short_name": "AI.me",
+  "description": "Totem de fotos estilizadas por IA em pontos turísticos",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#f4e7ce",
+  "theme_color": "#f4e7ce",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

@@ -1,0 +1,566 @@
+/*
+ * aime: controles e peças pequenas. Todo controle tem pelo menos 64 unidades no lado
+ * menor (as bandeiras, 56), para atender ao alvo de toque de 44 px da WCAG 2.2.
+ */
+
+/* --------------------------------------------------------------------------
+   Tecla: cor chapada, contorno em tinta e sombra deslocada que se recolhe ao toque
+   -------------------------------------------------------------------------- */
+
+.key {
+  --face: var(--red);
+  --face-light: var(--red-light);
+  --label: var(--paper);
+  --shadow: calc(5 * var(--u));
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: calc(64 * var(--u));
+  min-height: calc(64 * var(--u));
+  padding: 0 calc(13 * var(--u));
+  background: var(--face);
+  color: var(--label);
+  border: calc(3 * var(--u)) solid var(--ink);
+  border-radius: calc(10 * var(--u));
+  box-shadow: var(--shadow) var(--shadow) 0 var(--ink);
+  transition: transform 60ms, box-shadow 60ms;
+}
+
+/* Um fio mais claro logo abaixo da borda superior funciona como brilho e evita
+   que grandes áreas de cor chapada pareçam plástico. */
+.key--solid::before {
+  content: "";
+  position: absolute;
+  top: calc(3 * var(--u));
+  left: calc(8 * var(--u));
+  right: calc(8 * var(--u));
+  height: calc(2 * var(--u));
+  background: var(--face-light);
+}
+
+.key:active:not(:disabled) {
+  transform: translate(var(--shadow), var(--shadow));
+  box-shadow: 0 0 0 var(--ink);
+}
+
+.key--red { --face: var(--red); --face-light: var(--red-light); }
+.key--green { --face: var(--green); --face-light: var(--green-light); }
+.key--blue { --face: var(--blue); --face-light: var(--blue-light); }
+.key--gold { --face: var(--gold-deep); --face-light: var(--gold); }
+
+.key--outline {
+  --face: var(--paper);
+  --label: var(--ink);
+}
+
+.key:disabled {
+  --face: var(--paper-shade);
+  --label: var(--ink-soft);
+}
+
+.key:disabled::before {
+  display: none;
+}
+
+.key__label {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: calc(2 * var(--u));
+  line-height: 1.25;
+}
+
+.key--sm { width: calc(150 * var(--u)); height: calc(64 * var(--u)); font-size: calc(20 * var(--u)); }
+.key--md { width: calc(258 * var(--u)); height: calc(66 * var(--u)); font-size: calc(20 * var(--u)); }
+.key--lg { width: calc(290 * var(--u)); height: calc(72 * var(--u)); font-size: calc(24 * var(--u)); }
+.key--xl { width: calc(430 * var(--u)); height: calc(74 * var(--u)); font-size: calc(27 * var(--u)); }
+
+/* --------------------------------------------------------------------------
+   Barra de idiomas
+   -------------------------------------------------------------------------- */
+
+.language-bar {
+  display: flex;
+  justify-content: center;
+  gap: calc(6 * var(--u));
+  position: relative;
+  z-index: 2;
+}
+
+.language {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: calc(102 * var(--u));
+  height: calc(56 * var(--u));
+  padding: 0 calc(8 * var(--u));
+  background: var(--paper-deep);
+  border: calc(2 * var(--u)) solid var(--paper-shade);
+  border-radius: calc(8 * var(--u));
+}
+
+.language:active {
+  border-color: var(--ink-soft);
+}
+
+.language.is-selected {
+  background: var(--gold);
+  border: calc(3 * var(--u)) solid var(--ink);
+}
+
+/* A pequena seta sob a bandeira selecionada, apontando para o cartaz. */
+.language.is-selected::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: calc(-10 * var(--u));
+  margin-left: calc(-7 * var(--u));
+  border: calc(7 * var(--u)) solid transparent;
+  border-top-color: var(--ink);
+  border-bottom: 0;
+}
+
+.language__flag {
+  width: calc(52 * var(--u));
+  height: calc(34 * var(--u));
+  flex: none;
+}
+
+.language__flag svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.language__code {
+  flex: 1;
+  text-align: center;
+  white-space: nowrap;
+  font-weight: 700;
+  font-size: calc(21 * var(--u));
+  color: var(--ink);
+}
+
+.language:lang(zh) .language__code {
+  font-size: calc(17 * var(--u));
+}
+
+/* --------------------------------------------------------------------------
+   Fita (o título da tela de atração)
+   -------------------------------------------------------------------------- */
+
+.ribbon {
+  position: relative;
+  width: min(calc(620 * var(--u)), 100%);
+  height: calc(46 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ribbon__art {
+  position: absolute;
+  inset: calc(-8.5 * var(--u)) calc(-14 * var(--u));
+}
+
+.ribbon__art svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ribbon__text {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0 calc(40 * var(--u));
+  overflow: hidden;
+  white-space: nowrap;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: calc(23 * var(--u));
+  letter-spacing: calc(1 * var(--u));
+  color: var(--paper);
+}
+
+/* --------------------------------------------------------------------------
+   Cartão de cenário
+   -------------------------------------------------------------------------- */
+
+.card {
+  --accent: var(--red);
+  --accent-light-rgb: var(--red-light-rgb);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: calc(300 * var(--u));
+  height: calc(206 * var(--u));
+  padding: calc(10 * var(--u));
+  background: var(--paper);
+  border: calc(3 * var(--u)) solid var(--ink);
+  border-radius: calc(10 * var(--u));
+  /* A sombra projetada faz parte da área ocupada pelo cartão e pode empurrar os
+     cartões das pontas para baixo da moldura do cartaz. */
+  box-shadow: calc(4 * var(--u)) calc(4 * var(--u)) 0 var(--ink);
+  text-align: center;
+  transition: transform 60ms, box-shadow 60ms;
+  /* O nome e a descrição se dimensionam pelo cartão (cqw), para que a mesma
+     marcação caiba quer a tela de escolha mostre dois cartões, quer quatro. */
+  container-type: inline-size;
+}
+
+.card:active {
+  transform: translate(calc(2 * var(--u)), calc(2 * var(--u)));
+  box-shadow: calc(2 * var(--u)) calc(2 * var(--u)) 0 var(--ink);
+}
+
+.card__plate {
+  display: block;
+  width: 100%;
+  height: calc(104 * var(--u));
+  flex: none;
+  background:
+    repeating-conic-gradient(from 0deg at 50% 50%,
+      rgb(var(--accent-light-rgb) / 0.27) 0deg 15deg, transparent 15deg 30deg),
+    var(--accent);
+  border: calc(2 * var(--u)) solid var(--ink);
+}
+
+.card__plate svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* A prévia em imagem ocupa a placa inteira; o recorte vertical privilegia a
+   fachada e o letreiro, na metade de baixo da ilustração de fundo. */
+.card__plate--photo {
+  overflow: hidden;
+}
+
+.card__photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 55%;
+}
+
+/* O cartão leva a imagem e o nome, nada mais: com vários cartões lado a lado, não
+   sobra largura para uma descrição. */
+.card__name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: min(calc(26 * var(--u)), 15cqw);
+  letter-spacing: calc(0.5 * var(--u));
+  color: var(--ink);
+}
+
+/* --------------------------------------------------------------------------
+   Foto emoldurada, fio de progresso e plaquetas de estado
+   -------------------------------------------------------------------------- */
+
+/* A placa dourada é a mesma moldura que o souvenir composto usa, para que o que
+   o visitante vê no totem antecipe o que chega ao celular. */
+.photo-frame {
+  width: calc(236 * var(--u));
+  padding: calc(8 * var(--u));
+  background: var(--gold-pale);
+  border: calc(3 * var(--u)) solid var(--ink);
+  border-radius: calc(6 * var(--u));
+  box-shadow: calc(6 * var(--u)) calc(6 * var(--u)) 0 var(--ink);
+}
+
+.photo-frame__window {
+  aspect-ratio: 4 / 3;
+  background: var(--paper-shade);
+  border: calc(3 * var(--u)) solid var(--ink);
+  overflow: hidden;
+}
+
+.photo-frame__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-frame__caption {
+  margin-top: calc(5 * var(--u));
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: calc(17 * var(--u));
+  letter-spacing: calc(2 * var(--u));
+}
+
+.progress {
+  position: relative;
+  width: calc(180 * var(--u));
+  height: calc(12 * var(--u));
+  background: var(--paper-deep);
+  border: calc(2 * var(--u)) solid var(--ink);
+  border-radius: calc(6 * var(--u));
+  overflow: hidden;
+}
+
+.progress__fill {
+  display: block;
+  height: 100%;
+  width: 4%;
+  background: var(--gold);
+}
+
+.pills {
+  display: flex;
+  flex-direction: column;
+  gap: calc(6 * var(--u));
+  width: calc(214 * var(--u));
+}
+
+.pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(10 * var(--u));
+  height: calc(34 * var(--u));
+  border: calc(2 * var(--u)) solid var(--ink);
+  border-radius: calc(17 * var(--u));
+  font-weight: 700;
+  font-size: calc(16 * var(--u));
+}
+
+.pill--processing { background: var(--gold); color: var(--ink); }
+.pill--ready { background: var(--green); color: var(--paper); }
+.pill--failed { background: var(--red); color: var(--paper); }
+
+.pills__more {
+  font-weight: 700;
+  font-size: calc(15 * var(--u));
+  color: var(--ink-soft);
+  padding-left: calc(4 * var(--u));
+}
+
+/* --------------------------------------------------------------------------
+   Visor e contagem regressiva
+   -------------------------------------------------------------------------- */
+
+.viewfinder {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  /* Tão grande quanto o palco permite, nunca esticado: o visitante se enquadra
+     exatamente no que será capturado. */
+  width: min(100cqw, calc(100cqh * 4 / 3));
+  border: calc(10 * var(--u)) solid var(--gold-pale);
+  outline: calc(3 * var(--u)) solid var(--ink);
+  border-radius: calc(4 * var(--u));
+  box-shadow:
+    inset 0 0 0 calc(3 * var(--u)) var(--ink),
+    calc(6 * var(--u)) calc(6 * var(--u)) 0 calc(3 * var(--u)) var(--ink);
+  background: var(--paper-shade);
+  overflow: hidden;
+}
+
+.viewfinder__video {
+  position: absolute;
+  inset: calc(3 * var(--u));
+  width: calc(100% - 6 * var(--u));
+  height: calc(100% - 6 * var(--u));
+  object-fit: cover;
+  opacity: 0;
+  background: var(--paper-shade);
+}
+
+.viewfinder.has-frame .viewfinder__video {
+  opacity: 1;
+}
+
+.viewfinder__video.is-mirrored {
+  transform: scaleX(-1);
+}
+
+.viewfinder__empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(20 * var(--u));
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: calc(22 * var(--u));
+  letter-spacing: calc(1 * var(--u));
+  color: var(--ink-soft);
+}
+
+.viewfinder.has-frame .viewfinder__empty {
+  display: none;
+}
+
+/* Cantoneiras de enquadramento nos cantos, como em um visor. */
+.viewfinder__corners {
+  --length: calc(26 * var(--u));
+  --thick: calc(4 * var(--u));
+  position: absolute;
+  inset: calc(13 * var(--u));
+  pointer-events: none;
+  background:
+    linear-gradient(var(--gold), var(--gold)) top left / var(--length) var(--thick),
+    linear-gradient(var(--gold), var(--gold)) top left / var(--thick) var(--length),
+    linear-gradient(var(--gold), var(--gold)) top right / var(--length) var(--thick),
+    linear-gradient(var(--gold), var(--gold)) top right / var(--thick) var(--length),
+    linear-gradient(var(--gold), var(--gold)) bottom left / var(--length) var(--thick),
+    linear-gradient(var(--gold), var(--gold)) bottom left / var(--thick) var(--length),
+    linear-gradient(var(--gold), var(--gold)) bottom right / var(--length) var(--thick),
+    linear-gradient(var(--gold), var(--gold)) bottom right / var(--thick) var(--length);
+  background-repeat: no-repeat;
+}
+
+.countdown {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgb(var(--ink-rgb) / 0.27);
+}
+
+.countdown__ring,
+.countdown__digit {
+  grid-area: 1 / 1;
+}
+
+.countdown__ring {
+  width: calc(220 * var(--u));
+  height: calc(220 * var(--u));
+}
+
+.countdown__ring svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.countdown__digit {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: calc(150 * var(--u));
+  line-height: 1;
+  color: var(--paper);
+  text-shadow: calc(5 * var(--u)) calc(5 * var(--u)) 0 var(--ink);
+}
+
+/* --------------------------------------------------------------------------
+   Placa do QR Code e código de acesso
+   -------------------------------------------------------------------------- */
+
+.qr-plate {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: calc(262 * var(--u));
+  aspect-ratio: 1;
+  background: var(--white);
+  border: calc(4 * var(--u)) solid var(--ink);
+  border-radius: calc(6 * var(--u));
+  box-shadow: calc(6 * var(--u)) calc(6 * var(--u)) 0 var(--ink);
+}
+
+.qr-plate__code svg {
+  display: block;
+}
+
+.qr-plate__spinner {
+  display: none;
+  position: absolute;
+  inset: 0;
+  animation: rosette-turn 2.4s linear infinite;
+}
+
+.qr-plate.is-waiting .qr-plate__spinner {
+  display: block;
+}
+
+.qr-plate__spinner span {
+  --angle: calc(var(--i) * 45deg);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(16 * var(--u));
+  height: calc(16 * var(--u));
+  margin: calc(-8 * var(--u));
+  border-radius: 50%;
+  background: var(--ink);
+  transform: rotate(var(--angle)) translate(calc(54 * var(--u)));
+  animation: rosette-fade 1.2s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.15s);
+}
+
+@keyframes rosette-turn {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes rosette-fade {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.code-label {
+  font-weight: 700;
+  font-size: calc(16 * var(--u));
+  letter-spacing: calc(3 * var(--u));
+  color: var(--ink);
+  text-align: center;
+}
+
+.code-plate {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: calc(386 * var(--u));
+  height: calc(98 * var(--u));
+  padding: 0 calc(16 * var(--u));
+  background: var(--gold);
+  border: calc(4 * var(--u)) solid var(--ink);
+  border-radius: calc(8 * var(--u));
+  box-shadow: calc(6 * var(--u)) calc(6 * var(--u)) 0 var(--ink);
+}
+
+.code-plate__flower {
+  width: calc(20 * var(--u));
+  height: calc(20 * var(--u));
+}
+
+.code-plate__flower svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.code-plate__code {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: calc(62 * var(--u));
+  letter-spacing: calc(10 * var(--u));
+  /* O espaçamento entre letras também sobra depois da última letra; isto recentraliza a palavra. */
+  margin-right: calc(-10 * var(--u));
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
